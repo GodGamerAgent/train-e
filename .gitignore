@@ -1,0 +1,11 @@
+/.next/
+/node_modules/
+/playwright-report/
+/test-results/
+/next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+/supabase/.temp/
+/supabase/.branches/
+.DS_Store

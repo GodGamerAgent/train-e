@@ -1,0 +1,51 @@
+{
+  "name": "train-e",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "^24.0.0 || ^26.0.0",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "biome lint . --error-on-warnings",
+    "test": "playwright test",
+    "test:auth": "node --env-file-if-exists=.env.local ./node_modules/@playwright/test/cli.js test --config playwright.auth.config.ts",
+    "test:access": "node --env-file-if-exists=.env.local ./node_modules/@playwright/test/cli.js test --config playwright.access.config.ts",
+    "auth:start": "supabase start",
+    "auth:status": "supabase status",
+    "auth:stop": "supabase stop",
+    "auth:invite": "node --env-file-if-exists=.env.local scripts/invite.mjs",
+    "db:migrate": "supabase migration up",
+    "db:seed": "node --env-file-if-exists=.env.local scripts/seed-access.mjs",
+    "mcp:start": "node --env-file-if-exists=.env.local scripts/mcp-lesson-server.mjs",
+    "judge:start": "node --env-file-if-exists=.env.local scripts/judge-worker.mjs",
+    "lesson:frame": "node --env-file-if-exists=.env.local scripts/lesson-frame.mjs",
+    "db:seed:pilot": "node --env-file-if-exists=.env.local scripts/seed-pilot.mjs"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "4.7.0",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "lucide-react": "1.89.0",
+    "next": "16.5.0",
+    "quickjs-emscripten": "0.32.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "react-resizable-panels": "4.27.2",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.0",
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "supabase": "3.5.0",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_id": "train-e",
+  "api": { "enabled": true, "port": 54321 },
+  "db": { "port": 54322, "major_version": 17, "seed": { "enabled": false } },
+  "studio": { "enabled": false },
+  "realtime": { "enabled": false },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false },
+  "local_smtp": { "enabled": true, "port": 54324 },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://localhost:3000",
+    "enable_signup": false,
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 12,
+    "rate_limit": { "email_sent": 60 },
+    "email": {
+      "enabled": true,
+      "enable_confirmations": true,
+      "otp_expiry": 3600,
+      "template": {
+        "invite": { "subject": "Set up your Train-e account", "content_path": "./supabase/templates/invite.html" },
+        "recovery": { "subject": "Reset your Train-e password", "content_path": "./supabase/templates/recovery.html" }
+      }
+    }
+  },
+  "experimental": { "stack": true }
+}

@@ -1,0 +1,11 @@
+# Assignments and tests
+
+For a manual assignment, add an assignment in the course editor, enter the brief and rubric, and set the XP for approval. Publish it and open the assignment in an enrolled student account. Students submit text evidence, a repository link, or both. The course's **Assignment reviews** page lists submissions for the assigned instructor. The instructor can approve or request changes with feedback. Students see feedback and submit a new revision after a request for changes.
+
+Train-e keeps submission revisions and reviews against the student's pinned publication. Approval records one XP award and counts toward unlocking the next level. Waiting for a review or resubmitting keeps the requirement incomplete. The [pilot integration test](../../tests/pilot.spec.ts) exercises both roles and attempts the next level's direct URL before and after approval.
+
+A graded assignment combines auto-graded quiz questions with separate JavaScript coding tasks. The assignment settings specify a pass mark and one XP amount for the whole attempt. Enable sample runs if learners should have that option. Hidden cases stay in the judge. A submission moves to grading until the last queued task finishes. An instructor can add hints with XP deductions. A repeated reveal counts once and the deduction applies only to credit earned for that question or coding task. A later passing submission can satisfy progression after a failed first submission. Only the first graded submission can earn XP.
+
+A timed test uses the same question and coding editors. Set the duration, attempt limit, and feedback release in the course editor. Train-e saves work as the student types and shows whether it was saved. The database sets the deadline at test start. The judge worker submits saved answers after the deadline, including when the browser closes, and grades any saved code. The student can submit early. A test can release feedback after grading, on a specified UTC date, or show the aggregate score only.
+
+Run `npm run judge:start` continuously for grading and deadline submission. If the worker is down, the database still refuses late edits and the worker processes overdue attempts when it resumes. The [pilot integration test](../../tests/pilot.spec.ts) checks mixed grading, a real deadline, and the attempt limit.
